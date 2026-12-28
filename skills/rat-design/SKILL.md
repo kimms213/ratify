@@ -11,4 +11,4 @@ Investigate facts. Decide what follows naturally from existing agreements. When 
 
 **Can someone without the conversation tell what must happen, who owns each decision, and how to expose a plausible mistake?** Develop those answers together. Get one independent review of the design and cases before declaring the behavior ready.
 
-Respect narrower requests. For design alone, stop after the design review. For verification planning alone, start from the agreed design. Report what is ready, where to find it, the first task, and any gaps or pending review. Stop before implementation.
+Respect narrower requests. For design alone, stop after the design review. For verification planning alone, start from the agreed design. Report what is ready, where to find it, the first task, and any gaps or pending review. When called by `rat-implement`, return the result to the implementing agent. When invoked directly, stop before implementation.

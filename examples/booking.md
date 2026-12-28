@@ -48,21 +48,27 @@ Expect one stored booking, R1, and a replay of R1 after restart.
 | Mia · k2 | B | 10:00–11:00 | Created |
 | Sam · k1 | B | 10:00–11:00 | Created |
 | Mia · k2 | A | 09:00–10:00 | Created |
+| Mia · k2 | A | 09:00–12:00 | Time conflict |
 | Mia · k2 | A | 09:30–10:30 | Time conflict |
 | Mia · k2 | A | 10:30–11:30 | Time conflict |
 | Mia · k2 | A | 11:00–12:00 | Created |
 
 Why reset? If the 09:00 booking persists, a broken check that looks only at the new start time could reject 09:30 for overlapping that earlier booking. The wrong rule would appear to work.
 
+The 09:00–12:00 request contains all of R1. Checking only whether either new endpoint falls inside R1 would miss the overlap.
+
 > **Reviewer** · A service could pass every row and still let two simultaneous requests take the last slot. Losing a reply after commit also tells us nothing about an interruption during the write.
 
-Add these cases for the same room and time, each starting empty.
+Start each case with both rooms empty. Use 10:00–11:00 in room A unless specified otherwise.
 
 | Event | Allowed outcome |
 | --- | --- |
 | Two simultaneous identical requests | One creation and one replay with the same ID. One booking stored. |
 | Two simultaneous requests from different users with fresh keys | One creation and one conflict. Either user can win. One booking stored. |
+| Mia sends simultaneous requests for rooms A and B with the same key k1 | One creation and one key reuse error. Either room can win. Only the winning booking is stored. |
 | Interrupt the write before commit, then restart | Neither booking nor key is visible. Retrying creates exactly one booking. |
+
+The user and key must identify one booking across rooms. Separate room locks alone can let both requests claim the same key.
 
 The design and cases are ready for implementation. The agent stops here.
 
