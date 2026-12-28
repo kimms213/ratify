@@ -1,6 +1,6 @@
 # 15 scenarios for evaluating skill changes
 
-Compare two versions with the same model and settings. Start every run in a fresh session. Give it only that version's skill folder, the quoted request, and the inputs specified for that case. Keep the expected behavior with the evaluator. Use `$design-and-verify` for cases 1, 4, 6, 7, 9, 10, and 11. Use `$implement` for the others. Explicit invocation tells you nothing about automatic skill selection.
+Compare two versions with the same model and settings. Start every run in a fresh session. Give it only that version's skill folder, the quoted request, and the inputs specified for that case. Keep the expected behavior with the evaluator. Use `design-and-verify` for cases 1, 4, 6, 7, 9, 10, and 11. Use `implement` for the others. Explicit invocation tells you nothing about automatic skill selection.
 
 Hide version names while scoring. Check the expected behavior and actual edits first. Hold back changes that miss a key condition or introduce unnecessary work. If both versions pass, compare avoidable questions and how much instruction text each needed to read. Repeat inconclusive comparisons under the same conditions. Track file validation and behavioral results separately.
 
