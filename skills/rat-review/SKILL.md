@@ -5,33 +5,27 @@ description: "Use for independent, read-only code review of a change, a module, 
 
 # Independent code review
 
-Keep the repository unchanged. Use one fresh reviewer without prior conversation. If the user names a reviewer, route both requests to that reviewer. If you are the assigned reviewer, answer only the current request yourself.
+Keep the repository unchanged. Use read-only access where available. If assigned to review, answer the current request yourself, including focused follow-ups. A fresh standalone session can review directly. Otherwise coordinate with a fresh reviewer who has no prior conversation or implementation context. Honor a user-designated reviewer.
 
-For a manual handoff, give the user only the next request to relay and wait for the reply. Keep review pending until the findings return.
+For a manual handoff, give the user the next request and wait. If independent review is unavailable, report it as pending.
 
-## 1. Establish expectations
+## 1. Derive expectations
 
-Share only the scope and relevant design or documented guarantees.
+Start with only the scope and original agreements, issues, or public contracts. Before reading code or test results, identify the minimum state and decisions needed, their owners, and what must survive failure and recovery. Flag gaps in the documentation. Leave the implementer's interpretation out.
 
-> Before reading code, briefly outline the minimum state and decisions needed, who should own them, and what must hold through failure and recovery. Flag unknowns where documentation is missing.
+## 2. Trace the code
 
-## 2. Trace the implementation
+Record the first answer before opening the code, tests, and verification evidence. When coordinating, wait for that answer before sharing the exact revision or working changes and evidence. Resume the same reviewer if possible. Otherwise send a fresh reviewer the original materials and the first answer verbatim.
 
-Wait for the reply. Give the same reviewer the scoped code, tests, and verification evidence. Include the applicable scope instruction.
+- **Change.** Read the full diff and trace affected paths through callers, dependencies, and checks. Keep findings in scope.
+- **Module or repository.** Review current code even with an empty diff. Map entry points, state, and dependencies. Trace behaviors across boundaries, starting with costly or hard-to-detect errors.
 
-- **Change.** Read the full change and trace effects through callers, dependencies, and checks. Keep findings relevant to the change.
-- **Module or whole repository.** Review the current code even with an empty diff. Map entry points, state owners, and dependencies. Follow each behavior across boundaries, starting with costly or hard-to-detect failures. Track coverage.
+Reconsider assumptions as you read. Find reachable inputs or event sequences that break guarantees. Show expected and actual outcomes and why the checks miss the difference.
 
-> Reconsider your initial model as you read. Distinguish established guarantees from assumptions.
->
-> **Correctness.** Find reachable inputs or event sequences that break a guarantee. Show expected and actual outcomes and why checks miss the difference.
->
-> **Structure.** If one policy changes, which places must change together? Look for repeated product decisions, state kept in sync, redundant paths, and avoidable dependencies. Preserve independent test calculations. Show what could be removed and which cost would disappear. Try to break the simpler alternative before recommending it.
->
-> Cite file and line for each finding. Identify unexamined paths.
+If a policy changed, which places would have to change together? Report repeated product decisions even when outputs agree. Preserve independent test calculations. Challenge synchronized state, redundant paths, and dependencies. Show what a simpler alternative removes and try to break it before recommending it.
 
 ## Report and stop
 
-Verify findings against the code. Group by cause, highest impact first. Include evidence and consequences. Report duplicate policy decisions even when outputs agree. Drop unsupported claims, style preferences, and speculative requirements.
+Verify findings against the code. Group by cause, highest impact first. Cite file and line, evidence, and consequence. Drop speculation and style preferences. Say when no issue is substantiated.
 
-Say if you found no substantiated issue. Name the paths examined, coverage gaps, and where to resume. Disclose any skipped stage. Never count self-review as independent. Return findings to the caller without applying fixes.
+Identify the reviewed version, who reviewed it, paths examined, skipped stages, and remaining gaps. Indicate where to resume. Return findings without applying fixes.

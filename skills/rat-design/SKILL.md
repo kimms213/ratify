@@ -1,23 +1,14 @@
 ---
 name: rat-design
-description: "Use for product design, independent design review, and preparing verification plans, inputs, and expected results before coding. Can resume from an approved design."
+description: "Use to design behavior and architecture, review a design independently, or prepare verification cases and expected results before coding. Can resume from an agreed design."
 ---
 
-# Design and prepare verification
+# Design for verification
 
-Stay within the requested scope. When resuming, use existing artifacts and review evidence to find the first unmet condition.
+Start with the decision the user relies on and the wrong result they might accept. Read the relevant agreements and [design guide](references/design.md). Reuse what still holds. Resolve the uncertainty most likely to change the design first.
 
-## Resolve design questions
+Investigate facts. Decide what follows naturally from existing agreements. When rules conflict or a new rule is needed, show the smallest case where outcomes differ, recommend a choice, and ask one question. Reopen settled decisions only with new evidence.
 
-Identify the decision users rely on and the most dangerous wrong result. Check prior agreements and investigate facts. Decide what follows naturally from those agreements. Reopen settled decisions only with new evidence.
+**Can someone without the conversation tell what must happen, who owns each decision, and how to expose a plausible mistake?** Develop those answers together. Get one independent review of the design and cases before declaring the behavior ready.
 
-If policies conflict or a new rule is needed, show the smallest input where outcomes diverge, recommend one, and ask the single most important question. Once resolved, move on.
-
-Give each fact and decision one owner. Justify added complexity with measurements or a case that breaks the simpler design.
-
-## Stop before implementation
-
-- Read the [design guide](references/design.md) when drafting the authoritative design and first task or assessing readiness. Have a fresh agent review the design alone. Stop here for a design-only request.
-- Once the design is complete, proceed directly to [verification planning](references/setup-verification.md). Start here for a planning-only request with an approved design. Report the plan and prepared cases, then stop before writing product code.
-
-When the user separately requests implementation, use the `rat-implement` skill with the design and prepared cases.
+Respect narrower requests. For design alone, stop after the design review. For verification planning alone, start from the agreed design. Report what is ready, where to find it, the first task, and any gaps or pending review. Stop before implementation.

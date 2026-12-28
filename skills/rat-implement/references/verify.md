@@ -1,11 +1,23 @@
-# Verify locally
+# Check the behavior and correct the cause
 
-Find the design, acceptance criteria, prepared plan and cases, and prior results. Focus effort on costly or hard-to-detect errors.
+## Compare what users get with independent expectations
 
-- Reuse established expectations. Fill gaps from independent evidence before implementing the affected behavior. Never derive the answer key from product decisions or output. Change it only for an agreed policy change or a demonstrated error, and record the reason.
-- Prefer a small decision table or a hand calculation when sufficient. If independent computation is necessary, calculate only the decision in question. Add a check when it catches a missed error or reduces the cost of verification or diagnosis.
-- Exercise the public interface with existing tools. Substitute only external dependencies and only as needed. Observe user-visible results and check for forbidden side effects. Confirm guarantees through relevant failures and recovery. When persistence matters, close and reopen the store.
-- For core logic, require both independent comparison and evidence of fault detection. Reproduce a past defect or introduce a plausible fault in an isolated copy. Confirm failure for the intended wrong result and success on the correct implementation. Setup and build errors do not count. Mark checks you could not run as unverified.
-- Search broadly for counterexamples and establish which contract violations are reachable. Keep a minimal case per cause. Checks should survive internal refactoring that preserves behavior.
+Use the project's cases and commands. Fill missing expectations from the agreement or other independent evidence before implementing the behavior. Keep a small table, hand calculation, or invariant when it suffices. If computation is necessary, isolate the decision in question. Change expected results only for an agreed policy change or a demonstrated error. Record why.
 
-Report commands, inputs, differences between expected and actual results, faults caught, and residual risks. When possible, extract tables, diffs, or traces directly from runs. Distinguish simulated evidence from observations in production.
+Exercise the public interface. Check the result and side effects, including what must stay untouched. Observe relevant failures and recovery. Reopen persistent state when durability matters. Identify substitutes for external systems and limits on what they demonstrate.
+
+## Show the check can fail
+
+For core logic, especially when wrong results look plausible, demonstrate both the independent comparison and detection of a realistic defect. A check that caught the original wrong outcome before the fix and passes afterward already qualifies.
+
+Otherwise reproduce a known defect or introduce a plausible fault in a disposable copy of the code under test. Keep the working tree and live data untouched. Confirm the check fails for the intended difference and passes on the correct version. Build and setup failures prove nothing about the behavior.
+
+Show the command, input, and expected and actual effects. Prefer a short diff or trace from the run. Mark anything unexercised as unverified.
+
+## When something slips through
+
+The implementing agent compares the failure with the nearest valid case. Find what allowed the mistake and why it escaped detection. Check related paths for the same cause. Act even on a first occurrence when it exposes a structural flaw or a costly, hard-to-detect risk.
+
+Remove the invalid path or restrict who can make the decision. Use types or access boundaries when they suffice. Keep a minimal regression case per cause. Add a dedicated lint rule only for a recurring risk that can be detected precisely and warrants the upkeep. Check that legitimate use still works and remove obsolete safeguards.
+
+Improve the project within its agreements. Bring a concrete failure and evidence of improvement to the user before changing shared methods.

@@ -1,6 +1,7 @@
-# Engineering guidelines
+# Project guide
 
-- Read the authoritative design and relevant checks before changing important behavior. When available, use `rat-design` for design and verification planning, `rat-implement` for agreed work and local checks, and `rat-review` for read-only code review.
-- Give each fact one source of truth and each decision one owner. Justify new state or an exception with an input that breaks the simpler design or with measurements.
-- Check results and side effects through the public interface. For regressions, compare behavior before and after the fix. Report what you ran and what remains unverified.
-- Keep policy in the specification, safeguards in code and checks, and progress updates in the existing issue or pull request.
+- **Agreed behavior and ownership** — `<design or issue path>`
+- **Acceptance cases and expected effects** — `<path to cases or tests>`
+- **Local verification** — run `<command>` from `<directory>` with `<required setup>`
+
+Use `rat-design` for open design decisions and acceptance cases, `rat-implement` for agreed changes and local checks, and `rat-review` for independent read-only review.

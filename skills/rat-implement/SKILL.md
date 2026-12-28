@@ -1,24 +1,27 @@
 ---
 name: rat-implement
-description: "Use to implement agreed features, change behavior, fix regressions, simplify code, or verify locally. Take substantial changes through independent review and report the evidence."
+description: "Use to implement agreed behavior, fix regressions, simplify code, or verify locally. Coordinate independent review of logic and structure and report evidence for the final change."
 ---
 
 # Implement
 
-For minor edits, run only relevant checks. For verification alone, [check locally](references/verify.md) without changing the repository. For substantial changes, use the design, plan, acceptance criteria, and prepared cases to identify **one independently verifiable behavior** and its exclusions.
+For verification alone, [check locally](references/verify.md) and leave the repository unchanged. For mechanical edits that preserve behavior, logic, and ownership, run the relevant checks and stop after reporting.
 
-## During implementation
+## Before changing logic
 
-- The main agent owns scope and integration. When delegating, keep coupled code with one implementer. Build the real user path in small increments and repeat [local checks](references/verify.md) without waiting for approval at each step.
-- Give each fact and decision one owner. Remove invalid paths or block them with types and access controls. Justify new state or abstractions with measurements or a case that breaks the simpler design.
-- The main agent assesses recurrence risk whenever implementation, verification, review, or user feedback reveals a problem. Apply [corrective action](references/correct.md) even on the first occurrence for structural flaws, likely repeats, and costly or hard-to-detect errors.
-- Within scope, make changes of any size when you can verify the agreed guarantees still hold. Remove superseded paths.
-- Reopen agreements only with new evidence. For conflicting policies or missing rules, show where outcomes diverge and recommend a choice. Flag unexpected complexity early with alternatives and their effects on guarantees. Get agreement before weakening a guarantee.
+Trace one behavior through its callers, decisions, and effects. Identify what changes and what must stay true. Reuse valid cases and review evidence. For new, changed, or unsettled guarantees, use `rat-design` to close only the gaps. Keep affected work pending until the required answers and independent design review are available.
 
-## When the behavior works
+## Build the real path
 
-For substantial changes, the main agent checks the actual results and automatically invokes `rat-review` on the change and affected paths. If the host cannot invoke another skill, follow [its instructions](../rat-review/SKILL.md) directly. Disclose any skipped review.
+Give each decision one owner. Change as much as needed within scope, remove superseded paths, and check results as you go. If an invariant breaks, withhold affected results. Continue only work you can isolate.
 
-Fix substantiated findings in scope, including duplicate policy decisions even when outputs agree. Rerun affected checks.
+Raise unexpected complexity early. Show which requirement causes it, what the simpler option would cost, and your recommendation. Decide within existing agreements. Ask about conflicting or genuinely new rules and get consent before weakening a guarantee.
 
-Briefly report behavior, evidence, who owns each decision, review findings, and remaining risks. Stop at the agreed scope. For handoff, include the verified revision, reproduction commands, unverified areas, and next case.
+## Finish against the final code
+
+- **Behavior.** Run the [local checks](references/verify.md) on the real user path. For core logic, demonstrate that the checks catch a plausible wrong result.
+- **Structure.** When behavior, logic, or ownership changes, automatically invoke `rat-review` on the change and affected paths. Fix confirmed causes in scope, including repeated policy decisions even when outputs agree.
+
+Rerun checks affected by each fix. Return changed decisions or boundaries to the reviewer. Reuse unaffected evidence. Mark unavailable review as pending. Leave affected work open while required evidence is missing.
+
+Report the behavior, decision owners, commands and results, review findings and fixes, and any remaining gaps. For handoff, identify the exact revision or working changes and where to resume.
