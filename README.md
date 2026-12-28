@@ -44,7 +44,7 @@ Adapt the [project guide](templates/AGENTS.md) to point to the project's agreeme
 
 [`rat-review`](skills/rat-review/SKILL.md) also runs on its own. Give it a change, a module, or a whole repository, even with a clean working tree. It reports findings by impact, with code locations, evidence, and gaps in coverage. A standalone review leaves your files untouched.
 
-Start a standalone review in a fresh session. An agent involved in the work needs a separate reviewer. Some environments require explicit permission to delegate. Missing independent review leaves the affected work open.
+Start a standalone review in a fresh session. An agent involved in the work needs a separate reviewer. Some environments require explicit permission to delegate. Without independent review, affected work pauses unless you explicitly agree to skip it. The report marks it as not independently reviewed.
 
 ### Use a different reviewer for one task
 
