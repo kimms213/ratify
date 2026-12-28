@@ -6,7 +6,7 @@ This fictional example follows a feature from the first design question through 
 
 ## 1. What counts as the same request?
 
-> **User** · Use the `design-and-verify` skill to design meeting room bookings. If the reply never arrives and they try again, they should only have one booking.
+> **User** · Use the `rat-design` skill to design meeting room bookings. If the reply never arrives and they try again, they should only have one booking.
 >
 > **Agent** · Rejecting a second request would prevent a duplicate, but the user would still have no idea whether the first booking succeeded. Should a retry return the original booking ID?
 >
@@ -61,7 +61,7 @@ The plan specifies how to send real booking requests and check the stored user, 
 
 ## 3. Check that the tests catch the right failures
 
-> **User** · Use the `implement` skill to build booking creation and retries. Run our cases against the real database and show me the results.
+> **User** · Use the `rat-implement` skill to build booking creation and retries. Run our cases against the real database and show me the results.
 
 Start with creation and retrieval. Then check lost replies, restart, key conflicts, and time boundaries. For concurrent requests, use separate connections and capture evidence that the operations actually overlapped.
 
@@ -77,7 +77,7 @@ The last two faults break the same row for different reasons. Inspect the actual
 
 ## 4. Find a design flaw even when every check passes
 
-An independent reviewer first reads only the design and task scope and identifies the necessary state and decisions. The reviewer then reads the change, callers, and tests. A possible finding follows.
+After checking the results, `rat-implement` automatically invokes `rat-review` for the booking change. An independent reviewer first reads only the design and task scope and identifies the necessary state and decisions. The reviewer then reads the change, callers, and tests. A possible finding follows.
 
 > **Reviewer** · The booking handler already decides whether it created or replayed a booking. The response formatter queries the request history again and repeats the decision just to choose a message.
 
@@ -89,6 +89,6 @@ If the formatter no longer has access to storage, the structure already prevents
 
 Report the commands run, differences from expected outcomes, evidence of fault detection, changes in ownership after review, and anything left unverified. The next task starts with the design and existing checks. Only new policy questions need discussion.
 
-> **User** · Use the `design-and-verify` skill to design cancellations.
+> **User** · Use the `rat-design` skill to design cancellations.
 >
 > **Agent** · A delayed retry of the original booking request could arrive after cancellation. Should we return the canceled booking's status or report an expired key? Either way, I recommend that a retry never silently recreate a canceled booking.

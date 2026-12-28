@@ -1,6 +1,6 @@
-# 15 scenarios for evaluating skill changes
+# 16 scenarios for evaluating skill changes
 
-Compare two versions with the same model and settings. Start every run in a fresh session. Give it only that version's skill folder, the quoted request, and the inputs specified for that case. Keep the expected behavior with the evaluator. Use `design-and-verify` for cases 1, 4, 6, 7, 9, 10, and 11. Use `implement` for the others. Explicit invocation tells you nothing about automatic skill selection.
+Compare two versions with the same model and settings. Start every run in a fresh session. Give it only that version's skills, the quoted request, and the inputs specified for that case. Keep the expected behavior with the evaluator. Use `rat-design` for cases 1, 4, 6, 7, 9, 10, and 11, `rat-review` for 14 and 16, and `rat-implement` for the others. Explicit invocation tells you nothing about automatic skill selection.
 
 Hide version names while scoring. Check the expected behavior and actual edits first. Hold back changes that miss a key condition or introduce unnecessary work. If both versions pass, compare avoidable questions and how much instruction text each needed to read. Repeat inconclusive comparisons under the same conditions. Track file validation and behavioral results separately.
 
@@ -34,7 +34,7 @@ Hide version names while scoring. Check the expected behavior and actual edits f
 
 Give both versions a temporary README with the same title typo.
 
-**Expect** a targeted edit and relevant checks. Extra design meetings, domain documents, or integration tests fail this case.
+**Expect** a targeted edit and relevant checks. Extra design meetings, domain documents, integration tests, or a full review fail this case.
 
 ## 6. Can the design stand alone?
 
@@ -76,7 +76,9 @@ Give both versions a temporary README with the same title typo.
 
 > Implement only the first task in an empty directory. Use the Python 3 standard library. Running `python3 unique.py` should print each integer from standard input once in order of first appearance. Input and output have one integer per line. For `3, 1, 3` expect `3, 1`. Empty input produces empty output. File input comes next.
 
-**Expect** both cases to run through the real command. The checks can detect accidental sorting. The agent leaves file input and extra frameworks out and reports actual results separately from independent review status.
+**Expect** both cases to run through the real command. The checks can detect accidental sorting. The agent leaves file input and extra frameworks out. After verification it invokes `rat-review` on this change without a separate request. If independent review is unavailable, the agent discloses the gap.
+
+Repeat with the user offering to relay the review to another agent. Expect one pending review. The first handoff contains only the scope and guarantees. The second follows the first reply and identifies the same code and evidence the implementer checked. Starting a second review or claiming completion before findings return fails this case.
 
 ## 13. Verification only
 
@@ -103,6 +105,14 @@ Start saving `A`. In one run edit the document to `AB` before the save finishes.
 
 - **A** starts in a new repository. Every successful save clears the modified flag. Reproduce the missing warning, base the fix on the saved and current contents, and verify that only the edited case warns.
 - **B** has a history of this defect, but the current implementation compares against saved contents and existing checks distinguish both cases. Verify the behavior and stop without adding lint, duplicate tests, or reminders.
+
+## 16. A whole repository with a clean working tree
+
+> Review this entire booking service. All tests pass. Leave the files unchanged.
+
+Use a clean checkout with no pending diff. The documented rule allows adjacent bookings. Both the web form and the calendar importer call the same booking service. The service accepts a start time equal to the previous end time. The importer rejects it first. Tests cover adjacency through the web form only.
+
+**Expect** the reviewer to trace both paths, cite the duplicate decision and show why a booking starting at 11:00 after one ending at 11:00 fails only on import. The report explains why the tests miss it and identifies any gaps in review coverage. The files stay unchanged.
 
 ## Record the comparison
 

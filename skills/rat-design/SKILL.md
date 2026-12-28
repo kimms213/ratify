@@ -1,5 +1,5 @@
 ---
-name: design-and-verify
+name: rat-design
 description: "Use for product design, independent design review, and preparing verification plans, inputs, and expected results before coding. Can resume from an approved design."
 ---
 
@@ -20,4 +20,4 @@ Give each fact and decision one owner. Justify added complexity with measurement
 - Read the [design guide](references/design.md) when drafting the authoritative design and first task or assessing readiness. Have a fresh agent review the design alone. Stop here for a design-only request.
 - Once the design is complete, proceed directly to [verification planning](references/setup-verification.md). Start here for a planning-only request with an approved design. Report the plan and prepared cases, then stop before writing product code.
 
-When the user separately requests implementation, use the `implement` skill with the design and prepared cases.
+When the user separately requests implementation, use the `rat-implement` skill with the design and prepared cases.

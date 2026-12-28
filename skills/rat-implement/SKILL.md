@@ -1,5 +1,5 @@
 ---
-name: implement
+name: rat-implement
 description: "Use to implement agreed features, change behavior, fix regressions, simplify code, or verify locally. Take substantial changes through independent review and report the evidence."
 ---
 
@@ -17,6 +17,8 @@ For minor edits, run only relevant checks. For verification alone, [check locall
 
 ## When the behavior works
 
-The main agent checks the actual results, then requests [independent review](references/review.md). Fix substantiated defects, including structural ones, and rerun affected checks. Disclose any skipped review.
+For substantial changes, the main agent checks the actual results and automatically invokes `rat-review` on the change and affected paths. If the host cannot invoke another skill, follow [its instructions](../rat-review/SKILL.md) directly. Disclose any skipped review.
+
+Fix substantiated findings in scope, including duplicate policy decisions even when outputs agree. Rerun affected checks.
 
 Briefly report behavior, evidence, who owns each decision, review findings, and remaining risks. Stop at the agreed scope. For handoff, include the verified revision, reproduction commands, unverified areas, and next case.
