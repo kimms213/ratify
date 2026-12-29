@@ -5,27 +5,29 @@ description: "Use to implement agreed behavior, fix regressions, simplify code, 
 
 # Implement
 
-For verification alone, [check locally](references/verify.md) and leave the repository unchanged. For mechanical edits that preserve behavior, logic, and ownership, run the relevant checks and stop after reporting.
+For verification alone, [check locally](references/verify.md) without edits. For mechanical edits that preserve behavior, logic, and ownership, run relevant checks, report, and stop.
 
-The agent handling the original request owns the scope and resumes after each skill returns. If the host cannot invoke a skill, follow its installed `SKILL.md` directly.
-
-If independent design or code review is unavailable, explain the risk. Unless the user has explicitly agreed to skip that review, pause affected work and ask whether to proceed. Report any skipped stage as **not independently reviewed**. Self-review never counts.
+The original agent resumes after each handoff. If direct invocation is unavailable, follow the installed `SKILL.md`. If independent design or code review is unavailable, explain the risk and pause affected work unless the user explicitly waives that review. Mark skipped stages **not independently reviewed**. Self-review never counts.
 
 ## Before changing logic
 
-Trace one behavior through its callers, decisions, and effects. Identify what changes and what must stay true. Reuse valid cases and review evidence. For new, changed, or unsettled guarantees, use `rat-design` to close only the gaps. Resume affected work once the answers are settled and independent design review is complete or explicitly waived.
+Trace callers, decisions, effects, and invariants. Reuse valid cases and evidence. Use `rat-design` only for new, changed, or unsettled guarantees. Resume after agreement and independent design review or explicit review waiver.
 
 ## Build the real path
 
-Give each decision one owner. Change as much as needed within scope, remove superseded paths, and check results as you go. If an invariant breaks, withhold affected results. Continue only work you can isolate.
+Assume the next agent opens one file and copies the nearest example. Structure the code so the shortest path that compiles also satisfies the project's guarantees. Remove invalid paths and misleading examples first. Use types or access boundaries next, then executable checks. Document judgment calls last.
 
-Raise unexpected complexity early. Show which requirement causes it, what the simpler option would cost, and your recommendation. Decide within existing agreements. Ask about conflicting or genuinely new rules and get consent before weakening a guarantee.
+Check existing code and library guarantees before writing custom logic. Prefer proven APIs and reuse valid results. Give each decision one owner. Share logic only when the same rule governs both cases.
+
+Justify added state, branches, dependencies, or abstractions with a counterexample, measured bottleneck, or greater cost avoided. Flag unexpected complexity early with its cause, tradeoffs, and recommendation. Decide within scope. Ask about new or conflicting rules. Get consent before weakening guarantees.
+
+Check as you go. If an invariant breaks, withhold affected results. Continue only isolated work.
 
 ## Finish against the final code
 
-- **Behavior.** Run the [local checks](references/verify.md) on the real user path. For core logic, demonstrate that the checks catch a plausible wrong result.
-- **Structure.** When behavior, logic, or ownership changes, automatically invoke `rat-review` on the change and affected paths. Fix confirmed causes in scope, including repeated policy decisions even when outputs agree.
+Remove obsolete paths and redundant work. When unsure, test the removal in isolation against the boundary at risk.
 
-Rerun checks affected by each fix. Return changed decisions or boundaries to the reviewer. Reuse unaffected evidence. Leave affected work open if required checks or decisions are missing.
+- **Behavior.** Run the [local checks](references/verify.md) through the real user path. For core logic, show they catch a plausible error.
+- **Structure.** For behavior, logic, or ownership changes, automatically invoke `rat-review` on the change and affected paths. Fix confirmed causes in scope.
 
-Report the behavior, decision owners, commands and results, review findings and fixes, and any remaining gaps. For handoff, identify the exact revision or working changes and where to resume.
+Rerun affected checks and return changed decisions or boundaries to the reviewer. Leave work open for missing checks or decisions. Report behavior, owners, commands, results, findings, fixes, gaps, the exact revision or working changes, and where to resume.
