@@ -1,14 +1,14 @@
 # Make one behavior ready to implement
 
-Update the project's existing design, issue, or acceptance cases. On a new project, start with a short design and its cases. Keep each decision in one place and link to it. Use the following questions in any order.
+Use the project's existing design, issue, or cases. On a new project, start with a short design and an inline example. As the work grows, use one entry point to distinguish current decisions, verification cases with their inputs, and supporting research. Link to each from there. Give each decision one home. Keep scratch work outside the deliverable.
 
 **What must happen?** Trace a real request from starting state to visible outcome. Establish what may change and what must survive rejection, interruption, retry, or concurrent work. Investigate external constraints that could overturn the design. Separate facts from assumptions.
 
 **Who decides?** Locate the source of each fact and the one place allowed to make each decision. Show how the boundaries prevent invalid actions and contain failures. Justify extra state or machinery with a case that breaks the simpler design or a measured cost. Leave reversible implementation choices open.
 
-**How would we know it was wrong?** Start with costly errors and convincing wrong answers. Save the inputs and event order. Derive expected results independently of product code, citing the rule or evidence. Where outcomes vary, specify allowed states, ranges, or observable criteria. Pair a plausible violation with a nearby allowed case. Vary one relevant condition at a time when possible.
+**How would we know it was wrong?** Start with costly errors and convincing wrong answers. Pin the starting state, exact inputs or a reproducible recipe, event order, and expected public results, including forbidden side effects. Derive results independently of product code and cite the rule or evidence. Where outcomes vary, specify observable limits. Identify what needs a real environment.
 
-Name the public observation that distinguishes the outcomes, including any forbidden side effects. For core logic, identify a fault the check should catch. Say what needs a real environment. Build tools as needed during implementation.
+For core logic, record a plausible wrong result on those inputs and the observation that would reject it. If it could pass, vary one condition or strengthen the observation. Pair it with a nearby allowed case. Reuse inputs across cases where possible.
 
 ## One independent review
 
@@ -21,4 +21,6 @@ Resolve discrepancies at their source. Update and recheck only affected decision
 
 ## Hand off the first task
 
-Scope one end-to-end behavior. Link its agreed guarantees and cases, identify exclusions and the first risk to check, and leave later work at goals and dependency order. Use the existing task or supply a draft. A fresh session should be able to start from these materials.
+Scope one observable behavior end to end. Link its guarantees and cases, name exclusions and the first risk, and leave later work at goals and dependency order. Plan to build the necessary checks alongside that behavior during implementation. Use the existing task or supply a draft.
+
+Follow the links using only what the next person receives. Confirm the agreed rules, inputs, and expected results for the requested scope are accessible or reproducible there. Flag missing dependencies before declaring readiness.
