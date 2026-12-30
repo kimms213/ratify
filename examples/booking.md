@@ -72,11 +72,33 @@ The user and key must identify one booking across rooms. Separate room locks alo
 
 The design and cases are ready for implementation. The agent stops here.
 
+## Draft the next issue
+
+> **User** · Use `rat-implement` to draft the creation and retry issue.
+
+The agent checks the current agreement and open work. It returns the following draft without publishing it.
+
+### Create and retry bookings safely
+
+A lost reply can make a successful booking look like a conflict. Use the rules from [Decide what a retry means](#decide-what-a-retry-means). Leave edits, cancellation and replay of failures for later.
+
+> Look up a successful request by user and key first. Matching room, start, and end means replay. A difference in any field means key reuse error.
+
+After restart, retry Mia's saved request. Expect R1 and one row. Change the room only and expect a key reuse error with R1 intact.
+
+> For a new request, reject overlaps in the same room. Intervals include the start and exclude the end. Adjacent bookings are valid.
+
+With R1 at 10:00–11:00, a fresh key for 09:00–12:00 conflicts. A fresh key for 11:00–12:00 succeeds. Reset between cases.
+
+> Commit the booking and its key together. Protect both rules under concurrent requests. Return the ID and whether the booking was created or replayed.
+
+Run the [race and interruption cases](#reveal-the-answers-and-challenge-coverage) through the public interface. Check the response and durable state independently. Interrupted before commit, neither key nor booking survives.
+
 ## Check behavior and structure on the final change
 
 > **User** · Use `rat-implement` for creation and retries. Run the cases against our database.
 
-Send requests through the public interface. For races, use separate connections and capture evidence that operations overlapped. For recovery, inspect saved state before retrying.
+Send requests through the public interface. For races, use separate connections and capture evidence that operations overlapped. For recovery, inspect saved state before retrying. Record the original ID then. Looking up a booking by the ID returned on retry could hide a replay of the wrong booking.
 
 Show that the check detects a real error. If overlap is checked first, the retry should fail with a conflict. Capture that failure and the passing replay on the fixed code. If there is no prior failure to reuse, try the fault in a disposable copy.
 

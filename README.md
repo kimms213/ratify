@@ -1,4 +1,4 @@
-# Ratify: Engineering skills for coding agents
+# Ratify engineering skills for coding agents
 
 Ratify pairs [seven engineering principles](PHILOSOPHY.md) with three skills for Codex, Claude Code, and Google Antigravity. Agree on the outcome, who owns each decision, and how to spot a plausible error. Check the real behavior and have an independent reviewer examine the structure even when every test passes.
 
@@ -18,39 +18,45 @@ Clone Ratify outside your project. In the Ratify directory, run the following co
 
 **Upgrading from the two-skill version?** Run `git pull --ff-only`, then rerun the installer above. It replaces obsolete links from this checkout and adds `rat-review`. Update any project instructions that still refer to `design-and-verify` or `implement`. The original `./scripts/link-codex` still works for Codex alone.
 
-The installer needs Python 3 and symbolic links. It checks for conflicts before linking. Keep the checkout in place. Edits to existing skills apply to every linked agent.
+The installer needs Python 3 and symbolic links. It checks for conflicts before linking. Keep the checkout in place.
 
 Start a fresh session in your project. Check the three skills in Codex's `/skills`, Claude Code's `/` menu, or Antigravity's skill picker. If Antigravity skips links, register the absolute path of Ratify's `skills` folder in its skill settings.
 
-## Start in a project
+## Connect a project
 
-Adapt the [project guide](templates/AGENTS.md) to point to the project's agreements, cases, and local commands. Existing documents, issues, and tests can serve these roles. The installer leaves project files and agent settings untouched.
+Adapt [the project guide](templates/AGENTS.md) in the instructions your agent reads on entry. Merge it with existing guidance. Point to the project's authoritative rules, cases, verification commands and integration policy. Keep shared procedures in the skills. The installer only manages skill links.
 
-## Design and implement a feature
+Each skill links to the same [principles](PHILOSOPHY.md). Keep those relative symlinks intact when moving Ratify. With a linked installation, changes in this checkout affect all linked agents.
 
-> Use `rat-design` to design meeting room bookings. The server might save a booking and lose the reply. What should happen when the user tries again?
+## From agreement to delivery
 
-[`rat-design`](skills/rat-design/SKILL.md) develops the [design and verification cases](skills/rat-design/references/design.md) together. One independent reviewer derives the results from the rules and inputs, then sees the proposed answers and looks for gaps. The skill hands off the first task and stops before coding. You can also request design alone or start from an approved design.
+| Request | Responsibility |
+| --- | --- |
+| Design a behavior or revise a guarantee | [`rat-design`](skills/rat-design/SKILL.md) pins invariants, owners and [acceptance cases](skills/rat-design/references/design.md), gets an independent assessment and hands off the first observable task. Design alone stops before coding. For combined requests, `rat-implement` coordinates the transition. |
+| Draft an issue or resume implementation | [`rat-implement`](skills/rat-implement/SKILL.md) reconciles the current design with dependencies, open work and the actual revision. Each issue quotes the affected rules and pairs them with checks. Drafting alone stops with the draft. |
+| Implement and verify | The implementer runs [local checks](skills/rat-implement/references/verify.md), challenges complexity and brings in `rat-review` for changes to behavior, logic or ownership. It follows through on review and authorized delivery before advancing dependent work. |
+| Verify only | `rat-implement` exercises the existing behavior and reports evidence without changing the project or tracker. |
+| Review independently | [`rat-review`](skills/rat-review/SKILL.md) examines a change, module or entire repository read-only, even with a clean working tree. |
 
-> Use `rat-implement` to build booking creation and retries. Leave edits and cancellations for later.
+> Use `rat-design` to design meeting room bookings. The server might save a booking and lose the reply. What should happen on retry?
 
-[`rat-implement`](skills/rat-implement/SKILL.md) reuses the project's cases and [checks the actual behavior locally](skills/rat-implement/references/verify.md). It instructs the agent to call `rat-review` whenever behavior, logic, or ownership changes. After a fix, the agent rechecks only the affected paths. Mechanical edits get targeted checks. You can also request verification alone without edits.
+> Use `rat-implement` to draft the next booking issue from the agreement. Leave it unpublished.
 
-[Follow the booking example from the first question through a passing test suite that still hides a design flaw.](examples/booking.md)
+> Use `rat-implement` to implement creation and retries. Leave edits and cancellations for later.
 
-## Review existing code
+> Use `rat-review` to trace booking rules across the web app and calendar importer. All tests pass.
 
-> Use `rat-review` to review this entire repository. Trace booking rules across the web app and calendar importer. All tests pass.
+[Follow the booking example through a passing test suite that still hides a design flaw.](examples/booking.md)
 
-[`rat-review`](skills/rat-review/SKILL.md) also runs on its own. Give it a change, a module, or a whole repository, even with a clean working tree. It reports findings by impact, with code locations, evidence, and gaps in coverage. A standalone review leaves your files untouched.
+## Independent review
 
-Start a standalone review in a fresh session. An agent involved in the work needs a separate reviewer. Some environments require explicit permission to delegate. Without independent review, affected work pauses unless you explicitly agree to skip it. The report marks it as not independently reviewed.
+Start a standalone review in a fresh session. Agents involved in the work need a separate reviewer. Some environments require explicit permission to delegate. Without required independent review, affected work pauses unless you explicitly waive it. The report marks the skipped stage as **not independently reviewed**.
 
 ### Use a different reviewer for one task
 
 > Use `rat-implement` for this issue. I'll relay the review to a fresh Claude Code session. Prepare each request for me and wait for the reply.
 
-The implementing agent coordinates the review. Start the other session with `/rat-review` and say it is the assigned reviewer. Relay the scope and guarantees first. After its first reply, share the exact revision or working tree and verification evidence with that same session. Return the findings to the implementer to check, fix, and retest. Ratify does not connect accounts or launch another CLI.
+The implementing agent coordinates the review. Start the other session with `/rat-review` and say it is the assigned reviewer. Relay only the goal and authoritative rules first. After its first reply, share the issue, expected results, exact revision or working changes and verification evidence with that same session. Return the findings to the implementer to check, fix, and retest. Ratify does not connect accounts or launch another CLI.
 
 ## Improve Ratify from real work
 

@@ -1,26 +1,28 @@
 # Make one behavior ready to implement
 
-Use the existing design, issue, or cases. Start small with an inline example. As the work grows, link current decisions, verification cases and inputs, and supporting research from one entry point. Give each decision one home. Keep scratch work out.
+Start small with an inline example. Use existing agreements and cases. As work grows, give the next agent one entry point to the rules, acceptance cases, inputs and supporting research. Keep each decision in one place and scratch work outside the handoff.
 
-**What must hold?** Trace a real request to its visible effects. State when each guarantee applies, what evidence can change the outcome, and what must stay fixed. Check each rule against these invariants. Could varying it change an unrelated decision? Check external constraints and separate facts from assumptions.
+## Define the whole path
 
-**Who decides?** Locate the source of each fact and the one place allowed to make each decision. Show how the boundaries prevent invalid actions and contain failures. Justify extra state or machinery with a case that breaks the simpler design or a measured cost. Leave reversible implementation choices open.
+Trace a request from initial state to the result the user relies on. Identify what may change, what must survive failure or correction and what evidence changes the decision. Separate facts from assumptions. Test external constraints that could overturn the design.
 
-**How could it break?** Combine key inputs and boundary values with prior states and event orders. Consider concurrent requests, interruption, recovery, and corrections where relevant. Which outcomes must match across runs? Which must differ? Pin the starting state, inputs and event order or a reproducible recipe. Derive expected public effects, including forbidden changes, independently of product code. Cite the guarantee or evidence. Specify observable limits for variable outcomes and what needs a real environment.
+Locate the source of each fact and the owner of each rule. Show how boundaries prevent invalid actions. Justify extra state with a counterexample or measured cost. Leave reversible implementation choices open.
 
-For core logic, pair a plausible wrong result with a nearby valid case. If the checks could accept both, vary one condition or strengthen the observation. Keep the smallest cases that distinguish them.
+Pin a small end-to-end case with exact inputs or a reproducible recipe, event order, expected public effects and forbidden changes. Derive expectations independently of product code. Cite the agreement or evidence. For variable results specify observable limits. Name what requires a real environment.
 
-## One independent review
+Vary interacting conditions, prior states and event orders. Check a plausible wrong result against a nearby valid case. If both could pass, strengthen the observation or vary one input. Keep the smallest cases that distinguish them.
+
+## Review independently
 
 Use a fresh reviewer without the conversation. If assigned to review, answer the current request yourself and stop.
 
-1. Share only the user's goal, authoritative design, and raw inputs. Extract inputs from combined tables. Ask the reviewer to derive invariants and outcomes, cite the rules, identify necessary state and owners, and try to break the guarantees by combining conditions. Wait for the answer. Stop here for design alone.
-2. Compare answers, then reveal the expected results and proposed checks. Ask the same reviewer which wrong implementation could pass every check and which valid case could be rejected. Request a distinguishing input and observation. If the session cannot resume, pass the first reply verbatim to a fresh reviewer with the same materials.
+1. Share only the user's goal, authoritative rules and raw inputs. Separate inputs from answers in mixed documents. Ask for invariants, owners, minimum state and outcomes with supporting rules. Ask which combinations break them. Wait for the answer. Stop here for design alone.
+2. Compare the answers. Reveal proposed checks and expected results. Ask the same reviewer which wrong implementation could pass and which valid case could fail. Request a distinguishing input and observation. If unavailable, give a fresh reviewer the original materials and first answer verbatim.
 
-Resolve discrepancies at their source. Update and recheck only affected decisions and cases. Keep missing independent review or unresolved disagreements visible as gaps in readiness.
+Resolve discrepancies and recheck affected decisions and cases. Identify pending review or disagreements. Report an explicit waiver as **not independently reviewed**. Self-review cannot substitute.
 
-## Hand off the first task
+## Hand off a usable task
 
-Scope one observable behavior end to end. Link its guarantees and cases, name exclusions and the first risk, and plan the checks alongside implementation. Leave later work at goals and dependency order. Use the existing task or supply a draft.
+Start with the first behavior that can be observed and checked. Identify the risk, owner, relevant guarantees, cases and exclusions. If only part of the path can run, identify the checks available now and the milestone that connects the full case. Leave later work at goals and dependency order.
 
-Follow the links using only the handoff. Confirm the rules, inputs, and expected results are accessible or reproducible. Flag missing dependencies before declaring readiness.
+When called by the implementer, return the agreed scope and evidence. For a requested issue draft, use only the issue preparation in `rat-implement`. Follow the handoff using only what the recipient receives. Confirm the rules, inputs and expected results are accessible or reproducible there.

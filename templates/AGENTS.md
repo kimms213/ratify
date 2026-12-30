@@ -1,7 +1,7 @@
 # Project guide
 
-- **Agreed behavior and ownership** — `<design or issue path>`
-- **Acceptance cases and expected effects** — `<path to cases or tests>`
-- **Local verification** — run `<command>` from `<directory>` with `<required setup>`
+- Agreements and decision owners live in `<design path>`.
+- Use `<plan or issue tracker>` for dependencies and `<branch and delivery policy>` for integration.
+- Acceptance inputs and expected results live in `<cases path>`. Run `<command>` from `<directory>` with `<setup>`.
 
-Use `rat-design` for open design decisions and acceptance cases, `rat-implement` for agreed changes and local checks, and `rat-review` for independent read-only review.
+Use `rat-design` to settle behavior and acceptance cases, `rat-implement` to prepare issues, implement agreed changes or verify locally, and `rat-review` for independent read-only review. Follow the project's authorized scope for tracker and repository actions.

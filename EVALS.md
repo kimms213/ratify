@@ -8,12 +8,12 @@ Start with a real incident, such as a bug that passed review, a policy decision 
 
 Find the starting revision, the instructions and skills actually loaded, and the evidence available at the time. Trace the first consequential divergence through the diff, check output, or conversation. What did the agent do, what should have happened under the agreement, and what did it cost? Cite the source. Mark missing evidence explicitly.
 
-Before proposing a fix, name an observable sign of success and the nearest real case that already worked. State what must remain unchanged there. Include unnecessary work in the comparison. A new review that catches one defect might also delay every routine edit.
+Before proposing a fix, name an observable sign of success and the nearest real case that already worked. State what must remain unchanged there. Count avoidable user interventions, such as restoring a settled decision, finding a missing check or prompting an authorized transition. Separate them from genuine product choices. Include unnecessary work in the comparison. A new review that catches one defect might also delay every routine edit.
 
 ## Fix the cause where it lives
 
 - If the contract was unclear, settle it in the project. If two places can make the same decision, remove the extra authority. If a check missed the defect, improve that check.
-- If a skill never loaded, inspect discovery and routing first. If it loaded, identify which instruction was missing, ambiguous, contradictory, or ineffective. Prefer removing a choice or replacing a rule over adding a reminder.
+- If a skill never loaded, inspect discovery and the project entry point first. If work stalled between skills, identify who owned the transition and what the next agent could actually see. If it loaded, identify which instruction was missing, ambiguous, contradictory, or ineffective. Prefer removing a choice or replacing a rule over adding a reminder.
 - Propose a shared change only when the cause can recur across projects. Show why a project fix alone leaves it open. Get user agreement before changing shared methods.
 
 ## Check the change

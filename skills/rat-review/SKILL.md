@@ -1,33 +1,28 @@
 ---
 name: rat-review
-description: "Use for independent, read-only code review of a change, a module, or an entire codebase. Find correctness and structural problems even when tests pass."
+description: "Independently review a change, module or repository read-only. Find missed guarantees, weak verification and unnecessary complexity even when tests pass."
 ---
 
 # Independent code review
 
-Keep the repository unchanged. Use read-only access where available. If assigned or starting a fresh standalone review, handle it and follow-ups yourself. Otherwise coordinate with a fresh reviewer who has no prior conversation or implementation context. Honor a user-designated reviewer.
+Keep the repository unchanged. Use read-only access where available. An assigned or fresh standalone reviewer handles the review and follow-ups directly. An agent involved in the work coordinates a fresh reviewer without its conversation. Honor a designated reviewer. For manual relay, supply each request and wait. Report unavailable review as pending.
 
-For manual handoff, give the user the next request and wait. If independent review is unavailable, report it as pending.
+## Derive expectations first
 
-## 1. Derive expectations
+Read the [principles](PHILOSOPHY.md). From the user's goal and original agreements, identify affected invariants across sections, minimum state and decision owners. Challenge the rules. Predict what should change or stay fixed across relevant inputs, prior states, failures and recovery. Flag ambiguities.
 
-From the user's goal and original agreements alone, derive invariants, minimum state, and decision owners. Challenge the rules themselves. Predict what must change or stay fixed across combinations of inputs, prior states, and event orders, including failure and recovery. Flag gaps.
+Record this answer before inspecting the author's interpretation, expected answers, implementation, tests or verification results. Coordinators wait for it before sharing those materials. Resume the same reviewer or give a fresh one the original materials and first answer verbatim.
 
-## 2. Trace the code
+## Compare against the actual work
 
-Record the first answer before opening code, tests, or verification evidence. Coordinators wait for that answer before sharing the exact revision or working changes and evidence. Resume the same reviewer when possible. Otherwise give a fresh reviewer the original materials and first answer verbatim.
+For a change, read the full diff at the specified revision or working state. Trace affected callers, dependencies and checks. For a module or repository, map entry points, state and decisions even with an empty diff. Prioritize costly or hard-to-detect failures.
 
-- **Change.** Read the full diff and trace affected callers, dependencies, and checks. Stay in scope.
-- **Module or repository.** Review current code even with an empty diff. Map entry points, state, and dependencies. Trace costly or hard-to-detect failures across boundaries first.
+Compare your independently identified guarantees with the task, implementation and evidence. Look for missing or stale coverage. Trace a risky combination. Could the result itself select the expected answer? Could every path agree and still be wrong? Show an input that distinguishes a plausible error from a valid neighbor. Check whether the reported evidence actually exercises that path.
 
-Where conditions interact, trace a risky combination the checks might miss. Could every path agree yet violate an invariant? Show expected and actual effects. Read one caller in isolation. Could copying its example compile yet break a guarantee elsewhere?
-
-Report duplicated decisions even when outputs agree. Before sharing logic, look for cases that must differ. Keep expectations independent. Flag retained cases or fixtures that add no distinct coverage.
-
-Check existing code and library guarantees. Challenge redundant work, synchronized state, and dependencies. Try to break the simpler alternative.
+Read a caller in isolation. Could copying the nearest example compile yet break a guarantee elsewhere? Report duplicated decisions even when outputs agree. Before sharing logic, look for cases that must differ. Check library guarantees. Challenge synchronized state, dependencies, redundant work and tests without distinct coverage. Try to break the simpler alternative.
 
 ## Report and stop
 
-Verify findings against code. Group by cause, highest impact first. Cite file and line, evidence, and consequence. Drop speculation and style preferences. Say when no issue is substantiated.
+Verify findings against the code. Group by cause and impact. Cite file, line, evidence and consequence. Separate substantiated defects from gaps or unverified behavior. Omit speculation and style preferences. Say when no issue is substantiated.
 
-Identify the version, reviewer, paths examined, skipped stages, gaps, and where to resume. Return findings without applying fixes.
+Identify the revision, reviewer, paths examined, skipped stages and where to resume. Return findings without applying fixes. On follow-up, confirm the fix and recheck affected decisions and boundaries.

@@ -1,14 +1,14 @@
 ---
 name: rat-design
-description: "Use to design behavior and architecture, review a design independently, or prepare verification cases and expected results before coding. Can resume from an agreed design."
+description: "Design or revise behavior, invariants, architecture and acceptance cases. Review a design independently or prepare its handoff before coding."
 ---
 
 # Design for verification
 
-Read the relevant agreements and [design guide](references/design.md). Derive invariants from the user's goal before choosing rules. Reuse what still holds. Resolve the uncertainty most likely to change the design first.
+Read the [principles](PHILOSOPHY.md), project agreements and [design guide](references/design.md). Start from the user's decision and derive invariants before choosing rules. Reuse what still holds. Resolve the uncertainty most likely to change the design first. Investigate facts and decide what follows from existing agreements. For a genuine choice, show the smallest case with different outcomes, recommend one and ask one question.
 
-Investigate facts. Decide what follows naturally from existing agreements. When rules conflict or a new rule is needed, show the smallest case where outcomes differ, recommend a choice, and ask one question. Reopen settled decisions only with new evidence.
+As decisions settle, record each invariant, its owner and a distinguishing case. Check interacting rules together. When a decision changes, trace its effects into existing cases, open work and prior evidence. Preserve unaffected agreements.
 
-As each important decision settles, record its invariant, owner, and a case that exposes a plausible violation. Check interacting rules together. Keep cases with the agreement or link them. Get one independent review of the design and cases before declaring readiness.
+Before declaring readiness, confirm the requested path, guarantees, observations, dependencies and exclusions. Obtain one independent review of the affected design and cases. Resolve findings at their source. Leave gaps visible.
 
-Respect narrower requests. For design alone, stop after the design review. For verification planning alone, start from the agreed design. Report what is ready, where to find it, the first task, and any gaps or pending review. When called by `rat-implement`, return the result to the implementing agent. When invoked directly, stop before implementation.
+For verification planning alone, start from the agreement. For design alone, stop after design review. Otherwise hand off the first observable task. Report what is ready, where it lives and what remains open. If implementation was also requested, return to the `rat-implement` coordinator or invoke it with the reviewed agreement.

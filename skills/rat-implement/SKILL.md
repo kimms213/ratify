@@ -1,33 +1,32 @@
 ---
 name: rat-implement
-description: "Use to implement agreed behavior, fix regressions, simplify code, or verify locally. Coordinate independent review of logic and structure and report evidence for the final change."
+description: "Prepare an implementation issue, resume agreed work, fix or simplify code, or verify locally. Coordinate checks, independent review and authorized delivery."
 ---
 
-# Implement
+# Carry an agreement through delivery
 
-For verification alone, [check locally](references/verify.md) without edits. For mechanical edits that preserve behavior, logic, and ownership, run relevant checks, report, and stop.
+Own the transitions the user requested, including combined design and implementation. Honor narrower requests. Verification alone uses [local checks](references/verify.md) without edits or tracker updates. A purely mechanical edit preserving behavior, logic and ownership needs only targeted checks and a report.
 
-The original agent resumes after each handoff. If direct invocation is unavailable, follow the installed `SKILL.md`. If independent design or code review is unavailable, explain the risk and pause affected work unless the user explicitly waives that review. Mark skipped stages **not independently reviewed**. Self-review never counts.
+## Prepare or resume
 
-## Before changing logic
+Read the [principles](PHILOSOPHY.md) and any project guide. Reconcile the current agreement, cases and dependency order with the actual working tree, base, issue and PR where available. Reuse existing work. When asked for the next task, choose the first unblocked observable outcome. If a prerequisite PR is open, resolve it before starting dependent work.
 
-Trace callers, decisions, and effects against agreed invariants. Plan [local checks](references/verify.md) for interacting conditions before coding. Use `rat-design` only for new, changed, or unsettled guarantees. Resume after agreement and independent design review or explicit review waiver.
+Trace callers, decisions and effects across boundaries. Scan the authoritative invariants across sections. Check each affected guarantee against the task and its cases. If the agreement changed, revisit affected tasks, checks and prior approvals. Before coding, call `rat-design` for new or unsettled guarantees and changed guarantees awaiting review. Resume after agreement and independent design review or explicit waiver.
 
-## Build the real path
+**When drafting or revising an issue**, quote each affected invariant in the body with its source section and pair it with a distinguishing input and expected effect. Include scope, exclusions, the first risk and how to verify. Distinguish the agreement revision from the integration base. Check what the recipient can access and flag missing inputs or unresolved rules. For a draft alone, return it and stop. A small local fix needs no new tracker.
 
-Assume the next agent opens one file and copies the nearest example. Structure the code so the shortest path that compiles also satisfies the project's guarantees. Remove invalid paths and misleading examples first. Use types or access boundaries next, then executable checks. Document judgment calls last.
+## Implement and verify
 
-Check existing code and library guarantees before writing custom logic. Prefer proven APIs and reuse valid results. Give each decision one owner. Share logic only when the same rule governs both cases.
+Plan [local checks](references/verify.md) before coding. Reproduce the defect when possible. Follow one real path through its public effects. Give each decision one owner. Make the nearest example safe to copy. Prefer existing guarantees and proven libraries. Remove misleading paths, restrict access and check as you go. Withhold affected results on invariant failure.
 
-Justify added state, branches, dependencies, or abstractions with a counterexample, measured bottleneck, or greater cost avoided. Flag unexpected complexity early with its cause, tradeoffs, and recommendation. Decide within scope. Ask about new or conflicting rules. Get consent before weakening guarantees.
+Before review, challenge added state, branches, dependencies, repeated work and tests. Try removing doubtful complexity in isolation against the guarantee at risk. Keep only what earns its cost. Raise unexpected complexity early with evidence and a simpler alternative.
 
-Check as you go. If an invariant breaks, withhold affected results. Continue only isolated work.
+## Review and finish
 
-## Finish against the final code
+Run the affected checks. For changes to behavior, logic or ownership, invoke `rat-review` automatically. Give a fresh reviewer the goal and authoritative agreements first. Wait for independent expectations before sharing the draft's answers, diff and evidence. Fix confirmed causes, rerun affected checks and return changed boundaries or decisions for recheck.
 
-Remove obsolete paths and redundant work. When unsure, test the removal in isolation against the boundary at risk.
+The original agent resumes after each handoff. If direct invocation is unavailable, follow the installed skill. Self-review never counts. Missing required independent review pauses affected work unless the user explicitly waives it. Mark waived stages **not independently reviewed**.
 
-- **Behavior.** Run the checks through the real user path. For core logic, show they catch a plausible error.
-- **Structure.** For behavior, logic, or ownership changes, automatically invoke `rat-review` on the change and affected paths. Fix confirmed causes in scope.
+Match each affected invariant to the final implementation and observed evidence. Before delivery, verify the actual change, PR head and target against the checked and reviewed state. If any moved, inspect the difference, rerun affected checks and resubmit any change in behavior, logic or ownership for independent review. Withhold delivery for missing checks, decisions or required review.
 
-Rerun affected checks and return changed decisions or boundaries to the reviewer. Leave work open for missing checks or decisions. Report behavior, owners, commands, results, findings, fixes, gaps, the exact revision or working changes, and where to resume.
+Report the revision or working changes, commands, results, fixes, gaps and next dependency in the existing handoff. Keep issue and PR status current within authorization. When authorized, publish and merge, confirm integration on the target branch and resume from that base. Continue through authorized transitions without asking again.
