@@ -11,7 +11,7 @@ The original agent resumes after each handoff. If direct invocation is unavailab
 
 ## Before changing logic
 
-Trace callers, decisions, effects, and invariants. Reuse valid cases and evidence. Use `rat-design` only for new, changed, or unsettled guarantees. Resume after agreement and independent design review or explicit review waiver.
+Trace callers, decisions, and effects against agreed invariants. Plan [local checks](references/verify.md) for interacting conditions before coding. Use `rat-design` only for new, changed, or unsettled guarantees. Resume after agreement and independent design review or explicit review waiver.
 
 ## Build the real path
 
@@ -27,7 +27,7 @@ Check as you go. If an invariant breaks, withhold affected results. Continue onl
 
 Remove obsolete paths and redundant work. When unsure, test the removal in isolation against the boundary at risk.
 
-- **Behavior.** Run the [local checks](references/verify.md) through the real user path. For core logic, show they catch a plausible error.
+- **Behavior.** Run the checks through the real user path. For core logic, show they catch a plausible error.
 - **Structure.** For behavior, logic, or ownership changes, automatically invoke `rat-review` on the change and affected paths. Fix confirmed causes in scope.
 
 Rerun affected checks and return changed decisions or boundaries to the reviewer. Leave work open for missing checks or decisions. Report behavior, owners, commands, results, findings, fixes, gaps, the exact revision or working changes, and where to resume.

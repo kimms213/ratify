@@ -2,22 +2,26 @@
 
 ## Compare what users get with independent expectations
 
-Use the project's cases and commands. Fill missing expectations from the agreement or other independent evidence before implementing the behavior. Keep a small table, hand calculation, or invariant when it suffices. If computation is necessary, isolate the decision in question. Change expected results only for an agreed policy change or a demonstrated error. Record why.
+Reuse project cases and commands. Before coding, derive missing expectations from agreements or independent evidence. Change them only for an agreed policy change or a demonstrated error. Record why.
 
-Exercise the public interface. Check the result and side effects, including what must stay untouched. Observe relevant failures and recovery. Reopen persistent state when durability matters. Identify substitutes for external systems and limits on what they demonstrate.
+When conditions interact, combine representative inputs and boundaries with prior states and event orders. Include relevant races, interruptions, retries, and corrections. Try all combinations when cheap. Otherwise prioritize costly or hard-to-detect failures.
+
+Exercise the public interface. Check results and side effects against invariants, including before and after recovery. Compare what must change or stay fixed across runs. Two paths can agree on the same wrong answer. Reopen stored state when durability matters. Name substitutes for external systems and their limits.
+
+Keep exploratory sweeps and outputs outside the repo. Retain only cases that add distinct coverage. Extend existing checks first. Reduce each failure cause to a minimal example or a fast property check.
 
 ## Show the check can fail
 
-For core logic, especially when wrong results look plausible, demonstrate both the independent comparison and detection of a realistic defect. A check that caught the original wrong outcome before the fix and passes afterward already qualifies.
+For core logic, show the independent comparison catches a realistic defect. A check that failed for the original defect and passes after the fix qualifies.
 
-Otherwise reproduce a known defect or introduce a plausible fault in a disposable copy of the code under test. Keep the working tree and live data untouched. Confirm the check fails for the intended difference and passes on the correct version. Build and setup failures prove nothing about the behavior.
+Otherwise reproduce a known defect or inject a plausible fault in a disposable copy. Leave live data and the working tree untouched. Confirm failure for the intended difference and success on the correct version. Setup failures don't count.
 
-Show the command, input, and expected and actual effects. Prefer a short diff or trace from the run. Mark anything unexercised as unverified.
+Show the command, input, and expected and actual effects. Mark unexercised behavior as unverified.
 
 ## When something slips through
 
-The implementing agent compares the failure with the nearest valid case. Find what allowed the mistake and why it escaped detection. Check related paths for the same cause. Act even on a first occurrence when it exposes a structural flaw or a costly, hard-to-detect risk.
+Compare the failure with its nearest valid case. Find the cause, why checks missed it, and where else it applies. Act on first occurrences that expose structural flaws or costly, hard-to-detect risks.
 
-Remove the invalid path or restrict who can make the decision. Use types or access boundaries when they suffice. Keep a minimal regression case per cause. Add a dedicated lint rule only for a recurring risk that can be detected precisely and warrants the upkeep. Check that legitimate use still works and remove obsolete safeguards.
+Remove the invalid path or restrict it through types or access boundaries. Reserve lint rules for recurring risks that justify upkeep and allow precise detection. Recheck legitimate use and remove obsolete safeguards.
 
 Improve the project within its agreements. Bring a concrete failure and evidence of improvement to the user before changing shared methods.

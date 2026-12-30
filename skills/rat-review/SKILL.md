@@ -11,7 +11,7 @@ For manual handoff, give the user the next request and wait. If independent revi
 
 ## 1. Derive expectations
 
-Start with only the scope and original agreements, issues, or public contracts. Before seeing code or results, identify the minimum state and decisions, their owners, and what must survive failure and recovery. Flag gaps. Leave out the implementer's interpretation.
+From the user's goal and original agreements alone, derive invariants, minimum state, and decision owners. Challenge the rules themselves. Predict what must change or stay fixed across combinations of inputs, prior states, and event orders, including failure and recovery. Flag gaps.
 
 ## 2. Trace the code
 
@@ -20,11 +20,11 @@ Record the first answer before opening code, tests, or verification evidence. Co
 - **Change.** Read the full diff and trace affected callers, dependencies, and checks. Stay in scope.
 - **Module or repository.** Review current code even with an empty diff. Map entry points, state, and dependencies. Trace costly or hard-to-detect failures across boundaries first.
 
-Read one caller in isolation. Could copying the nearest example compile yet break a guarantee elsewhere? Trace reachable failures. Show expected and actual outcomes and why checks miss the difference.
+Where conditions interact, trace a risky combination the checks might miss. Could every path agree yet violate an invariant? Show expected and actual effects. Read one caller in isolation. Could copying its example compile yet break a guarantee elsewhere?
 
-What must change together? Report duplicated decisions even when outputs agree. Before recommending shared logic, look for a case where similar operations must differ. Keep test expectations independent.
+Report duplicated decisions even when outputs agree. Before sharing logic, look for cases that must differ. Keep expectations independent. Flag retained cases or fixtures that add no distinct coverage.
 
-What do existing code and libraries already guarantee? Challenge redundant work, synchronized state, and dependencies. Show what can be removed and try to break the simpler alternative.
+Check existing code and library guarantees. Challenge redundant work, synchronized state, and dependencies. Try to break the simpler alternative.
 
 ## Report and stop
 
