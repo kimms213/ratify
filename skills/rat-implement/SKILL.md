@@ -13,7 +13,7 @@ Read the [principles](PHILOSOPHY.md) and any project guide. Reconcile the curren
 
 Trace callers, decisions and effects across boundaries. Scan the authoritative invariants across sections. Check each affected guarantee against the task and its cases. If the agreement changed, revisit affected tasks, checks and prior approvals. Before coding, call `rat-design` for new or unsettled guarantees and changed guarantees awaiting review. Resume after agreement and independent design review or explicit waiver.
 
-**When drafting or revising an issue**, quote each affected invariant in the body with its source section and pair it with a distinguishing input and expected effect. Include scope, exclusions, the first risk and how to verify. Distinguish the agreement revision from the integration base. Check what the recipient can access and flag missing inputs or unresolved rules. For a draft alone, return it and stop. A small local fix needs no new tracker.
+**In each issue body**, quote each affected invariant, cite its section and pair it with a distinguishing input and expected effect. Give a joint case for interacting guarantees, especially across prior state, partial failure and recovery. Include scope, exclusions, primary risk and checks. Distinguish the agreement revision from the integration base. Check recipient access and flag missing inputs or unresolved rules. Stop after a draft-only request. Small local fixes need no new tracker.
 
 ## Implement and verify
 
@@ -27,6 +27,6 @@ Run the affected checks. For changes to behavior, logic or ownership, invoke `ra
 
 The original agent resumes after each handoff. If direct invocation is unavailable, follow the installed skill. Self-review never counts. Missing required independent review pauses affected work unless the user explicitly waives it. Mark waived stages **not independently reviewed**.
 
-Match each affected invariant to the final implementation and observed evidence. Before delivery, verify the actual change, PR head and target against the checked and reviewed state. If any moved, inspect the difference, rerun affected checks and resubmit any change in behavior, logic or ownership for independent review. Withhold delivery for missing checks, decisions or required review.
+Match each affected invariant and interaction to the final implementation and observed evidence. Verify the change, PR head and target against the reviewed and tested state. If any moved, inspect the difference, rerun affected checks and resubmit changes in behavior, logic or ownership for independent review. Withhold delivery for missing evidence, decisions or required review.
 
 Report the revision or working changes, commands, results, fixes, gaps and next dependency in the existing handoff. Keep issue and PR status current within authorization. When authorized, publish and merge, confirm integration on the target branch and resume from that base. Continue through authorized transitions without asking again.
